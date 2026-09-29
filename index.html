@@ -13,7 +13,7 @@
   /* ── Color: Text ── */
   --color-text-primary:   #232A31;
   --color-text-secondary: #4a4e5b;
-  --color-text-tertiary:  #848B91;
+  --color-text-tertiary:  #5E6670;
 
   /* ── Color: Background ── */
   --color-bg:             #ffffff;
@@ -23,6 +23,9 @@
 
   /* ── Color: Border ── */
   --color-border:         #e5e5e5;
+
+  /* ── Color: Accent ── */
+  --color-accent-gold:    #7D6238;
 
   /* ── Layout ── */
   --radius:  8px;
@@ -79,7 +82,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 8px;
   font-weight: 400;
   color: var(--color-text-tertiary);
-  letter-spacing: .08em;
+  letter-spacing: .04em;
   margin-top: 1px;
 }
 .topbar-links { margin-left: auto; display: flex; align-items: center; gap: 12px; }
@@ -126,13 +129,12 @@ a { color: inherit; text-decoration: none; }
 }
 .tab svg { width: 14px; height: 14px; }
 .tab.active { color: #345D73; font-weight: 700; border-bottom-color: #345D73; }
-.tab.disabled { color: #ccc; cursor: default; }
-/* 2026-07-20：禮盒／獎座 tab 暫時隱藏（程式碼保留，要恢復顯示只需刪除下面這一行） */
-.tab.disabled { display: none; }
+/* 2026-07-20：禮盒／獎座 tab 暫時隱藏（程式碼保留，要恢復顯示只需刪除 display: none 那一行） */
+.tab.disabled { color: #ccc; cursor: default; display: none; }
 .tab:not(.active):not(.disabled):hover { color: var(--ink); }
 .soon {
   font-size: 9px;
-  color: #bbb;
+  color: var(--color-text-tertiary);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1px 5px;
@@ -261,7 +263,7 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1.5px solid #fff;
   transform: rotate(-45deg) translate(0px, -1px);
 }
-.opt-cnt { margin-left: auto; font-size: 10px; color: #bbb; }
+.opt-cnt { margin-left: auto; font-size: 10px; color: var(--color-text-tertiary); }
 .opt-unlimited { font-weight: 600; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 
 /* chip options */
@@ -501,7 +503,7 @@ a { color: inherit; text-decoration: none; }
 .achip button {
   border: none;
   background: none;
-  color: #bbb;
+  color: var(--color-text-tertiary);
   font-size: 13px;
   line-height: 1;
   padding: 0 2px;
@@ -534,8 +536,8 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
 }
 .card:hover { box-shadow: 0 0 0 1px transparent, 2px 4px 20px #00000010; }
-.card.selected { box-shadow: 0 0 0 1px var(--ink), 2px 4px 12px #00000005; }
-.card.selected:hover { box-shadow: 0 0 0 1px var(--ink), 2px 4px 20px #00000010; }
+.card.selected { box-shadow: 0 0 0 2px #345D73, 2px 4px 12px #00000005; }
+.card.selected:hover { box-shadow: 0 0 0 2px #345D73, 2px 4px 20px #00000010; }
 
 /* card checkbox */
 .card-checkbox {
@@ -561,7 +563,7 @@ a { color: inherit; text-decoration: none; }
   pointer-events: auto;
 }
 .card-checkbox:hover { border-color: var(--ink); }
-.card-checkbox.on { background: var(--ink); border-color: var(--ink); }
+.card-checkbox.on { background: #345D73; border-color: #345D73; }
 .card-checkbox.on::after {
   content: '';
   display: block;
@@ -592,9 +594,11 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   z-index: 1;
 }
-.card:hover .card-img::after,
-.card.selected .card-img::after {
+.card:hover .card-img::after {
   background: rgba(0,0,0,.2);
+}
+.card.selected .card-img::after {
+  background: rgba(52,93,115,.14);
 }
 .card-img img {
   position: absolute;
@@ -643,7 +647,7 @@ a { color: inherit; text-decoration: none; }
 .moq-bulk-badge {
   font-size: 10px;
   font-weight: 400;
-  color: #b08d57;
+  color: var(--color-accent-gold);
   white-space: nowrap;
 }
 .card-tag-row {
@@ -929,8 +933,8 @@ a { color: inherit; text-decoration: none; }
 .price-tier-price { font-weight: 600; color: var(--ink); }
 /* 2026-07-20：高亮目前選定 MOQ 對應的級距列，跟上方主要價格對照 */
 .price-tier-row-active { background: #faf5f0; }
-.price-tier-row-active .price-tier-qty { color: #b08d57; font-weight: 700; }
-.price-tier-row-active .price-tier-price { color: #b08d57; }
+.price-tier-row-active .price-tier-qty { color: var(--color-accent-gold); font-weight: 700; }
+.price-tier-row-active .price-tier-price { color: var(--color-accent-gold); }
 .price-tier-more {
   display: block;
   padding: 7px 12px;
@@ -993,7 +997,6 @@ a { color: inherit; text-decoration: none; }
   color: #2d7a3a;
   white-space: nowrap;
 }
-.deal-empty { font-size: 12px; color: #bbb; padding: 6px 0; }
 
 /* card proposal meta */
 .meta-selected {
@@ -1017,13 +1020,6 @@ a { color: inherit; text-decoration: none; }
 }
 .slide-link:hover { background: var(--hover); }
 .slide-link svg { width: 13px; height: 13px; }
-
-.peek-note {
-  font-size: 10px;
-  color: #bbb;
-  margin-top: 10px;
-  line-height: 1.5;
-}
 
 /* coming soon */
 .soon-panel {
@@ -1094,7 +1090,7 @@ a { color: inherit; text-decoration: none; }
 }
 .bottom-bar-export:disabled {
   background: #d8d8d8;
-  color: #999;
+  color: #4B5563;
   cursor: not-allowed;
 }
 .bottom-bar-customer {
@@ -1182,9 +1178,14 @@ body.has-bottom-bar .shell { padding-bottom: 160px; }
           <svg width="16" height="16" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor"><path d="M9.14286 3.00375L14.8571 3M9.14286 3.00375L2 15.0038M9.14286 3.00375L18.4321 21M14.8571 3L22 15.0038M14.8571 3L5.575 21M18.4321 21H5.575M18.4321 21L22 15.0038M5.575 21L2 15.0038M22 15.0038L2 15.0038" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           業務雲端簡報
         </a>
-        <!-- ⚠️ 測試用「清除密語」按鈕（上線前刪除，見上方 CSS 註解說明三處位置。
-             2026-09-07 暫時移到此處，避免擋到匯出按鈕） -->
-        <button class="dev-gate-reset" id="devGateReset" onclick="devClearGateToken()">清除密碼（測試用）</button>
+        <!-- ⚠️ 測試用「清除密碼」按鈕，只在 localhost／file:// 開發環境顯示，正式網域不會出現。
+             完整移除見上方 CSS 註解說明三處位置。 -->
+        <button class="dev-gate-reset" id="devGateReset" onclick="devClearGateToken()" style="display:none">清除密碼（測試用）</button>
+        <script>
+          if (['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+            document.getElementById('devGateReset').style.display = '';
+          }
+        </script>
       </div>
     </div>
     <div class="tabs-row">
@@ -1378,10 +1379,10 @@ body.has-bottom-bar .shell { padding-bottom: 160px; }
 
 <!-- ════════ SLIDE-OVER ════════ -->
 <div class="scrim" id="scrim" style="display:none" onclick="closePeek()"></div>
-<aside class="peek" id="peek" style="display:none">
+<aside class="peek" id="peek" style="display:none" role="dialog" aria-modal="true" aria-labelledby="peekLabel" tabindex="-1">
   <div class="peek-head">
-    <span class="peek-label">詳細資訊</span>
-    <button class="peek-close" onclick="closePeek()">✕</button>
+    <span class="peek-label" id="peekLabel">詳細資訊</span>
+    <button class="peek-close" id="peekCloseBtn" onclick="closePeek()">✕</button>
   </div>
   <div class="peek-body" id="peekBody"></div>
 </aside>
@@ -1476,6 +1477,7 @@ let selStocks  = new Set(); // 庫存狀態（多選）
 let selMoq     = 'all';
 let sortOrder  = 'asc'; // 2026-08-26 新增：卡片價格排序方向，'asc' | 'desc'
 let selectedIds = new Set(); // 已勾選商品的 _id
+let peekTriggerEl = null; // 開啟詳細面板前的觸發元素，關閉時把 focus 還回去
 let customerName = ''; // 提案客戶名稱
 // 2026-08-19：預算橫幅展開狀態，跟 selMoq 脫鉤——預設收合，選具體 MOQ 時 pickMoq() 會
 // 連動設為展開、切回不限連動設為收合，但使用者可隨時用標題列箭頭手動覆寫
@@ -1669,33 +1671,51 @@ function compareByPrice(a, b) {
   return sortOrder === 'asc' ? (ka - kb) : (kb - ka);
 }
 
+// excludeGroup：計算某個刻面自己的數量時，排除該刻面本身的已選條件，
+// 但其他刻面（含 MOQ／預算）照常套用——這樣疊加篩選時，數字才會反映
+// 「如果我在這個刻面多選一項，還會剩幾筆」，而不是「不管其他刻面選了什麼都一樣」。
+function matchesFilters(p, excludeGroup) {
+  if (excludeGroup !== 'mat'   && selMats.size   && !getMats(p).some(m => selMats.has(m)))   return false;
+  if (excludeGroup !== 'theme' && selThemes.size && !p.themes.some(t => selThemes.has(t)))  return false;
+  if (excludeGroup !== 'ind'   && selInds.size   && !p.industries.some(i => selInds.has(i))) return false;
+  if (excludeGroup !== 'tag'   && selTags.size   && !selTags.has(p.tag))                     return false;
+  if (excludeGroup !== 'lead'  && selLeads.size  && !selLeads.has(p.lead_time))              return false;
+  if (excludeGroup !== 'stock' && selStocks.size && !selStocks.has(p.in_stock))              return false;
+  if (!matchBudget(p))                                                                       return false;
+  if (!matchMoq(p.moq))                                                                       return false;
+  return true;
+}
+
 function getFiltered() {
-  return products.filter(p => {
-    if (selMats.size   && !getMats(p).some(m => selMats.has(m)))             return false;
-    if (selThemes.size && !p.themes.some(t => selThemes.has(t)))            return false;
-    if (selInds.size   && !p.industries.some(i => selInds.has(i)))          return false;
-    if (selTags.size   && !selTags.has(p.tag))                              return false;
-    if (selLeads.size  && !selLeads.has(p.lead_time))                       return false;
-    if (selStocks.size && !selStocks.has(p.in_stock))                       return false;
-    if (!matchBudget(p))                                                    return false;
-    if (!matchMoq(p.moq))                                                   return false;
-    return true;
-  }).sort(compareByPrice); // 預設：價格低 → 高；sortOrder 可切換高 → 低
+  return products.filter(p => matchesFilters(p, null))
+                 .sort(compareByPrice); // 預設：價格低 → 高；sortOrder 可切換高 → 低
 }
 
 // ════════════════════════════════════
-// 動態計算 counts（只算目前篩選下的）
+// 動態計算 counts（每個刻面各自排除自己，其他篩選條件照套用）
 // ════════════════════════════════════
 function computeCounts() {
   const c = { mat: {}, theme: {}, ind: {}, tag: {}, lead: {}, stock: {} };
-  products.forEach(p => {
+
+  products.filter(p => matchesFilters(p, 'mat')).forEach(p => {
     getMats(p).forEach(m => c.mat[m] = (c.mat[m] || 0) + 1);
-    p.themes.forEach(t => c.theme[t] = (c.theme[t] || 0) + 1);
-    p.industries.forEach(i => c.ind[i] = (c.ind[i] || 0) + 1);
-    if (p.tag) c.tag[p.tag] = (c.tag[p.tag] || 0) + 1;
-    if (p.lead_time) c.lead[p.lead_time] = (c.lead[p.lead_time] || 0) + 1;
-    if (p.in_stock)  c.stock[p.in_stock] = (c.stock[p.in_stock] || 0) + 1;
   });
+  products.filter(p => matchesFilters(p, 'theme')).forEach(p => {
+    p.themes.forEach(t => c.theme[t] = (c.theme[t] || 0) + 1);
+  });
+  products.filter(p => matchesFilters(p, 'ind')).forEach(p => {
+    p.industries.forEach(i => c.ind[i] = (c.ind[i] || 0) + 1);
+  });
+  products.filter(p => matchesFilters(p, 'tag')).forEach(p => {
+    if (p.tag) c.tag[p.tag] = (c.tag[p.tag] || 0) + 1;
+  });
+  products.filter(p => matchesFilters(p, 'lead')).forEach(p => {
+    if (p.lead_time) c.lead[p.lead_time] = (c.lead[p.lead_time] || 0) + 1;
+  });
+  products.filter(p => matchesFilters(p, 'stock')).forEach(p => {
+    if (p.in_stock) c.stock[p.in_stock] = (c.stock[p.in_stock] || 0) + 1;
+  });
+
   return c;
 }
 
@@ -1733,8 +1753,14 @@ function buildCheckGroup(containerId, options, selSet, counts, onToggle, labelFn
     const cnt = counts[opt] || 0;
     const div = document.createElement('div');
     div.className = 'opt' + (on ? ' on' : '');
+    div.setAttribute('role', 'checkbox');
+    div.setAttribute('aria-checked', String(on));
+    div.setAttribute('tabindex', '0');
     div.innerHTML = `<span class="box"></span><span>${labelFn(opt)}</span><span class="opt-cnt">${cnt}</span>`;
     div.addEventListener('click', () => onToggle(opt));
+    div.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(opt); }
+    });
     el.appendChild(div);
   });
 }
@@ -1750,8 +1776,14 @@ function buildMatGroup(containerId, options, selSet, counts, totalCount, onToggl
   const unlimitedOn = selSet.size === 0;
   const unlimitedDiv = document.createElement('div');
   unlimitedDiv.className = 'opt opt-unlimited' + (unlimitedOn ? ' on' : '');
+  unlimitedDiv.setAttribute('role', 'checkbox');
+  unlimitedDiv.setAttribute('aria-checked', String(unlimitedOn));
+  unlimitedDiv.setAttribute('tabindex', '0');
   unlimitedDiv.innerHTML = `<span class="box"></span><span>不限</span><span class="opt-cnt">${totalCount}</span>`;
   unlimitedDiv.addEventListener('click', () => { selSet.clear(); render(); });
+  unlimitedDiv.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selSet.clear(); render(); }
+  });
   el.appendChild(unlimitedDiv);
 
   options.forEach(opt => {
@@ -1759,8 +1791,14 @@ function buildMatGroup(containerId, options, selSet, counts, totalCount, onToggl
     const cnt = counts[opt] || 0;
     const div = document.createElement('div');
     div.className = 'opt' + (on ? ' on' : '');
+    div.setAttribute('role', 'checkbox');
+    div.setAttribute('aria-checked', String(on));
+    div.setAttribute('tabindex', '0');
     div.innerHTML = `<span class="box"></span><span>${labelFn(opt)}</span><span class="opt-cnt">${cnt}</span>`;
     div.addEventListener('click', () => onToggle(opt));
+    div.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(opt); }
+    });
     el.appendChild(div);
   });
 }
@@ -1782,7 +1820,8 @@ function getDynamicVals(field, order) {
 function buildRail() {
   const counts  = computeCounts();
   const allMats = getDynamicMats();
-  buildMatGroup('matOpts',   allMats,    selMats,   counts.mat,   products.length, v => toggle(selMats, v, render), stripMatCode);
+  const matUnlimitedCount = products.filter(p => matchesFilters(p, 'mat')).length;
+  buildMatGroup('matOpts',   allMats,    selMats,   counts.mat,   matUnlimitedCount, v => toggle(selMats, v, render), stripMatCode);
   buildCheckGroup('indOpts',   ALL_INDS,   selInds,   counts.ind,   v => toggle(selInds, v, render));
   buildCheckGroup('tagOpts',   ALL_TAGS,   selTags,   counts.tag,   v => toggle(selTags, v, render));
 
@@ -1953,10 +1992,16 @@ function render() {
 
   filtered.forEach(p => {
     const mats  = getMats(p);
-    const card  = document.createElement('button');
+    const card  = document.createElement('div');
     card.className = 'card' + (selectedIds.has(p._id) ? ' selected' : '');
     card.dataset.id = p._id;
-    card.addEventListener('click', () => openPeek(p));
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', p.name || '商品');
+    card.addEventListener('click', () => openPeek(p, card));
+    card.addEventListener('keydown', (e) => {
+      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPeek(p, card); }
+    });
 
     const imgHtml = p.image_url
       ? `<img src="${p.image_url}" alt="${p.name}" />`
@@ -1965,7 +2010,7 @@ function render() {
 
     card.innerHTML = `
       <div class="card-img">
-        <div class="card-checkbox${selectedIds.has(p._id) ? ' on' : ''}" onclick="toggleSelect(${p._id}, event)"></div>
+        <button type="button" class="card-checkbox${selectedIds.has(p._id) ? ' on' : ''}" aria-pressed="${selectedIds.has(p._id)}" aria-label="選取此商品加入提案" onclick="toggleSelect(${p._id}, event)"></button>
         ${imgHtml}
       </div>
       <div class="card-body">
@@ -2015,7 +2060,9 @@ function toggleSelect(id, evt) {
   if (card) {
     const on = selectedIds.has(id);
     card.classList.toggle('selected', on);
-    card.querySelector('.card-checkbox')?.classList.toggle('on', on);
+    const cb = card.querySelector('.card-checkbox');
+    cb?.classList.toggle('on', on);
+    cb?.setAttribute('aria-pressed', String(on));
   }
   updateBottomBar();
 }
@@ -2024,7 +2071,9 @@ function clearSelected() {
   selectedIds.clear();
   document.querySelectorAll('.card.selected').forEach(c => {
     c.classList.remove('selected');
-    c.querySelector('.card-checkbox')?.classList.remove('on');
+    const cb = c.querySelector('.card-checkbox');
+    cb?.classList.remove('on');
+    cb?.setAttribute('aria-pressed', 'false');
   });
   updateBottomBar();
 }
@@ -2464,7 +2513,8 @@ function clearAll() {
 // ════════════════════════════════════
 // Slide-over
 // ════════════════════════════════════
-function openPeek(p) {
+function openPeek(p, triggerEl) {
+  peekTriggerEl = triggerEl || document.activeElement;
   const mats      = getMats(p);
 
   const imgHtml = p.image_url
@@ -2537,12 +2587,33 @@ function openPeek(p) {
   document.getElementById('scrim').style.display = 'block';
   document.getElementById('peek').style.display  = 'flex';
   document.body.style.overflow = 'hidden';
+  document.getElementById('peekCloseBtn').focus();
+  document.addEventListener('keydown', handlePeekKeydown);
 }
 
 function closePeek() {
   document.getElementById('scrim').style.display = 'none';
   document.getElementById('peek').style.display  = 'none';
   document.body.style.overflow = '';
+  document.removeEventListener('keydown', handlePeekKeydown);
+  peekTriggerEl?.focus();
+  peekTriggerEl = null;
+}
+
+// Esc 關閉 + Tab 焦點鎖在面板內（簡易 focus trap，避免 Tab 跑到背景內容）
+function handlePeekKeydown(e) {
+  if (e.key === 'Escape') { e.preventDefault(); closePeek(); return; }
+  if (e.key !== 'Tab') return;
+  const peek = document.getElementById('peek');
+  const focusable = peek.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])');
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last  = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault(); last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault(); first.focus();
+  }
 }
 
 // ════════════════════════════════════
@@ -2691,9 +2762,11 @@ async function tryLoadAndEnter() {
     clearGateTimers();
     console.error(err);
     if (String(err.message || '').includes('密語錯誤')) {
-      // 密語本身錯誤：清掉存錯的值，讓使用者重新輸入
+      // 注意：'密語錯誤' 這個比對字串來自後端 Apps Script 回傳的 data.message，
+      // 屬於前後端約定的錯誤碼，不能只改前端；要統一成「密碼」需同時修改後端文案。
+      // 清掉存錯的值，讓使用者重新輸入
       localStorage.removeItem(GATE_TOKEN_KEY);
-      showGateForm('密語錯誤，請重新輸入');
+      showGateForm('密碼錯誤，請重新輸入');
     } else {
       // 網路或其他連線問題：不清密語（可能只是暫時連不上），讓使用者重試
       showGateForm('連線失敗，請確認網路後再試一次');
@@ -2706,7 +2779,7 @@ async function submitGateToken() {
   const input = document.getElementById('gateInput');
   const token = input.value.trim();
   if (!token) {
-    document.getElementById('gateError').textContent = '請輸入密語';
+    document.getElementById('gateError').textContent = '請輸入密碼';
     document.getElementById('gateError').style.display = 'block';
     return;
   }
