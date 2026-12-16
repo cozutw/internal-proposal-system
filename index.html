@@ -43,6 +43,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; }
 html { overflow-y: scroll; scrollbar-gutter: stable; }
+/* UX-001：鎖定根捲動容器，避免 body overflow 破壞 sticky 吸頂定位。 */
+html.peek-open { overflow-y: hidden; }
 body {
   font-family: var(--font);
   font-size: 13px;
@@ -882,7 +884,7 @@ a { color: inherit; text-decoration: none; }
 }
 .peek-close:hover { background: var(--hover); color: var(--ink); }
 
-.peek-body { overflow-y: auto; padding: 18px; flex: 1; }
+.peek-body { overflow-y: auto; overscroll-behavior-y: contain; padding: 18px; flex: 1; }
 
 .peek-img {
   aspect-ratio: 4/3;
@@ -2586,17 +2588,17 @@ function openPeek(p, triggerEl) {
 
   document.getElementById('scrim').style.display = 'block';
   document.getElementById('peek').style.display  = 'flex';
-  document.body.style.overflow = 'hidden';
-  document.getElementById('peekCloseBtn').focus();
+  document.documentElement.classList.add('peek-open');
+  document.getElementById('peekCloseBtn').focus({ preventScroll: true });
   document.addEventListener('keydown', handlePeekKeydown);
 }
 
 function closePeek() {
   document.getElementById('scrim').style.display = 'none';
   document.getElementById('peek').style.display  = 'none';
-  document.body.style.overflow = '';
+  document.documentElement.classList.remove('peek-open');
   document.removeEventListener('keydown', handlePeekKeydown);
-  peekTriggerEl?.focus();
+  peekTriggerEl?.focus({ preventScroll: true });
   peekTriggerEl = null;
 }
 
